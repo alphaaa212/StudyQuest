@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>放置型 勉強記録RPG</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="login-screen" class="screen active">
+        <h1>勉強RPG</h1>
+        <p>冒険者の名前を入力してね</p>
+        <div class="input-group">
+          <label for="username">名前</label>
+          <input type="text" id="username" placeholder="勇者太郎" />
+        </div>
+        <button id="btn-login" class="btn primary">冒険をはじめる</button>
+      </div>
+
+      <div id="home-screen" class="screen">
+        <h1><span id="display-username">勇者</span> のステータス</h1>
+
+        <div class="status-box">
+          <p>レベル: <span id="home-level">1</span></p>
+          <p>次のレベルまで: あと<span id="home-next-exp">10</span>EXP</p>
+          <p>累計勉強時間: <span id="home-total-time">0</span>分</p>
+          <p>連続記録: <span id="home-streak">0</span>日</p>
+          <p>状態: <span id="home-condition">ふつう</span></p>
+        </div>
+
+        <div class="action-buttons">
+          <button id="btn-start-free" class="btn primary">
+            今すぐ始める(フリー)
+          </button>
+          <button id="btn-start-quick" class="btn secondary">
+            クイックスタート(5分)
+          </button>
+        </div>
+      </div>
+
+      <div id="timer-screen" class="screen">
+        <h2 id="timer-title">冒険中...（勉強中）</h2>
+
+        <div class="battle-container">
+          <div class="battle-field">
+            <div class="character hero" id="battle-hero">
+              <img class="char-sprite" src="images/yusya.png" alt="勇者" />
+              <div class="char-name" id="hero-name">あなた</div>
+            </div>
+            <div class="character enemy" id="battle-enemy">
+              <img class="char-sprite" src="" alt="敵" />
+              <div class="char-name" id="enemy-name">モンスター</div>
+              <div class="hp-bar-container">
+                <div class="hp-bar-fill" id="enemy-hp-fill"></div>
+              </div>
+            </div>
+          </div>
+          <div class="battle-message" id="battle-message">
+            モンスターがあらわれた！
+          </div>
+        </div>
+
+        <p class="timer-display" id="timer-display">00:00:00</p>
+
+        <p class="hint">
+          💡 適度な環境音（雑音）がある場所だと集中しやすいですよ！
+        </p>
+
+        <div class="action-buttons">
+          <button id="btn-end-study" class="btn danger">
+            終了して帰還する
+          </button>
+        </div>
+      </div>
+
+      <div id="result-screen" class="screen">
+        <h2 id="result-title">冒険の結果</h2>
+
+        <div class="result-summary">
+          <p>今回の勉強時間: <span id="result-time">0</span>分</p>
+          <p>獲得EXP: <span id="result-exp">0</span></p>
+        </div>
+
+        <div class="log-box" id="result-log"></div>
+
+        <p id="level-up-message" class="highlight hidden">
+          レベルアップした...!
+        </p>
+
+        <div class="action-buttons">
+          <button id="btn-back-home" class="btn primary">ホームに戻る</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
